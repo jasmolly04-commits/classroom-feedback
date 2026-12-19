@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<title>课堂反馈</title>
+<style>
+:root{--blue:#3978e8;--ink:#202938;--muted:#687386;--line:#e4e9f1;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 40px}.top{padding:10px 2px 20px}h1{font-size:27px;margin:0 0 7px}.sub{color:var(--muted);font-size:14px}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #20305008}
+h2{font-size:17px;margin:0 0 14px}.hint{font-size:13px;color:var(--muted);margin:-7px 0 12px}
+select,textarea{width:100%;font:inherit;border:1px solid #dce2eb;border-radius:11px;padding:12px;background:#fff;color:var(--ink);outline-color:var(--blue)}
+textarea{min-height:104px;resize:vertical;line-height:1.6}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{border:1px solid #dce2eb;border-radius:999px;padding:9px 12px;font-size:14px;background:#fff;cursor:pointer}.chip input{accent-color:var(--blue);margin:0 5px 0 0}.chip:has(input:checked){border-color:var(--blue);background:#eef4ff;color:#245ec4}
+button{border:0;border-radius:12px;padding:13px 18px;font:600 15px inherit;cursor:pointer}.primary{background:var(--blue);color:white;width:100%;margin-top:8px}.secondary{background:#edf1f7;color:#334155}
+.output{white-space:pre-wrap;line-height:1.8;min-height:110px;background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px}.actions{display:flex;gap:10px;margin-top:10px}.actions button{flex:1}.notice{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+@media(max-width:420px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header class="top"><h1>课堂反馈</h1><div class="sub">整理今天的课堂内容，生成可发送给家长的反馈</div></header>
+<section><h2>今天学了什么</h2><div class="fields">
+<select id="grade"><option value="">选择年级</option><option>初一</option><option>初二</option><option>初三</option></select>
+<select id="subject"><option value="">选择学科</option><option>数学</option><option>语文</option><option>英语</option><option>物理</option><option>化学</option><option>生物</option><option>历史</option><option>地理</option><option>道德与法治</option></select>
+</div><textarea id="lesson" placeholder="输入今天具体学习的知识点、例题或课堂内容……"></textarea></section>
+<section><h2>今天的情况</h2><p class="hint">可以多选，按孩子今天的实际表现勾选</p><div class="chips" id="performance">
+<label class="chip"><input type="checkbox" value="认真听讲">认真听讲</label><label class="chip"><input type="checkbox" value="积极回答问题">积极回答问题</label><label class="chip"><input type="checkbox" value="主动思考">主动思考</label><label class="chip"><input type="checkbox" value="课堂互动积极">课堂互动积极</label><label class="chip"><input type="checkbox" value="学习态度认真">学习态度认真</label><label class="chip"><input type="checkbox" value="表现一般">表现一般</label><label class="chip"><input type="checkbox" value="注意力不够集中">注意力不够集中</label><label class="chip"><input type="checkbox" value="偶尔走神">偶尔走神</label><label class="chip"><input type="checkbox" value="精神状态不佳">精神状态不佳</label><label class="chip"><input type="checkbox" value="知识掌握较好">知识掌握较好</label><label class="chip"><input type="checkbox" value="基本掌握">基本掌握</label><label class="chip"><input type="checkbox" value="理解还不够透彻">理解还不够透彻</label><label class="chip"><input type="checkbox" value="需要加强练习">需要加强练习</label><label class="chip"><input type="checkbox" value="做题速度较慢">做题速度较慢</label><label class="chip"><input type="checkbox" value="做题容易粗心">做题容易粗心</label>
+</div></section>
+<section><h2>作业</h2><p class="hint">可以多选</p><div class="chips" id="homework">
+<label class="chip"><input type="checkbox" value="完成课后练习">课后练习</label><label class="chip"><input type="checkbox" value="完成基础巩固题">基础巩固题</label><label class="chip"><input type="checkbox" value="完成提高拓展题">提高拓展题</label><label class="chip"><input type="checkbox" value="完成指定练习册">指定练习册</label><label class="chip"><input type="checkbox" value="订正错题">错题订正</label><label class="chip"><input type="checkbox" value="复习今天所学内容">复习今天所学</label><label class="chip"><input type="checkbox" value="完成背诵记忆任务">背诵记忆</label><label class="chip"><input type="checkbox" value="预习下一课内容">预习下一课</label><label class="chip"><input type="checkbox" value="完成试卷">完成试卷</label>
+</div></section>
+<section><h2>生成课堂反馈</h2><div class="output" id="result">填写上面的内容后，点击下方按钮生成反馈。</div><button class="primary" id="generate">生成反馈</button><div class="actions"><button class="secondary" id="copy">复制反馈</button><button class="secondary" id="clear">清空内容</button></div></section>
+<div class="notice">课堂反馈 · 当前版本在本设备本地生成内容，不会自动保存学生资料。</div>
+</main>
+<script>
+const checked=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(x=>x.value);
+document.getElementById('generate').onclick=()=>{
+ const grade=document.getElementById('grade').value, subject=document.getElementById('subject').value, lesson=document.getElementById('lesson').value.trim(), perf=checked('performance'), hw=checked('homework');
+ let parts=[];
+ if(grade||subject) parts.push((grade||'')+(subject?' '+subject:'')+'课程反馈：');
+ if(lesson) parts.push('今天学了什么：'+lesson);
+ if(perf.length) parts.push('今天的情况：'+perf.join('，')+'。');
+ if(hw.length) parts.push('作业：'+hw.join('；')+'。');
+ if(!lesson&&!perf.length&&!hw.length){alert('请至少填写学习内容、课堂情况或作业中的一项。');return;}
+ document.getElementById('result').textContent=parts.join('\n\n');
+};
+document.getElementById('copy').onclick=async()=>{
+ const t=document.getElementById('result').textContent;
+ try{await navigator.clipboard.writeText(t);alert('已复制，可以粘贴到家长群了。')}
+ catch(e){const r=document.createElement('textarea');r.value=t;document.body.appendChild(r);r.select();document.execCommand('copy');r.remove();alert('已复制，可以粘贴到家长群了。')}
+};
+document.getElementById('clear').onclick=()=>{
+ document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);
+ document.getElementById('grade').value='';document.getElementById('subject').value='';
+ document.getElementById('lesson').value='';document.getElementById('result').textContent='填写上面的内容后，点击下方按钮生成反馈。';
+};
+</script></body></html>
